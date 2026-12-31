@@ -12,12 +12,15 @@ using namespace geode::prelude;
 namespace {
     // Windows: Documents (the browser is not allowed to open files inside AppData).
     // Android: the mod's save folder.
-    std::filesystem::path outputPath() {
+    asp::fs::Path outputPath() {
 #ifdef GEODE_IS_WINDOWS
         if (auto home = _wgetenv(L"USERPROFILE")) {
             auto docs = std::filesystem::path(home) / L"Documents";
             std::error_code ec;
-            if (std::filesystem::exists(docs, ec)) return docs / L"zakoncik-progress.json";
+            if (std::filesystem::exists(docs, ec)) {
+                auto file = (docs / L"zakoncik-progress.json").wstring();
+                return asp::fs::Path(geode::utils::string::wideToUtf8(file));
+            }
         }
 #endif
         return Mod::get()->getSaveDir() / "zakoncik-progress.json";
