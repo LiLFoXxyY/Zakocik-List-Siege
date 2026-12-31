@@ -13,18 +13,18 @@ using namespace geode::prelude;
 namespace {
     // Windows: Documents (the browser is not allowed to open files inside AppData).
     // Android: the mod's save folder.
-    asp::fs::Path outputPath() {
+    asp::fs::Path outputPath(std::string const& name) {
 #ifdef GEODE_IS_WINDOWS
         if (auto home = _wgetenv(L"USERPROFILE")) {
             auto docs = std::filesystem::path(home) / L"Documents";
             std::error_code ec;
             if (std::filesystem::exists(docs, ec)) {
-                auto file = (docs / L"zakoncik-progress.json").wstring();
-                return asp::fs::Path(geode::utils::string::wideToUtf8(file));
+                auto folder = geode::utils::string::wideToUtf8(docs.wstring());
+                return asp::fs::Path(folder) / name;
             }
         }
 #endif
-        return Mod::get()->getSaveDir() / "zakoncik-progress.json";
+        return Mod::get()->getSaveDir() / name;
     }
 
     matjson::Value load() {
@@ -37,8 +37,12 @@ namespace {
         data["zakoncik"] = 1;
         data["player"] = Mod::get()->getSettingValue<std::string>("player");
         Mod::get()->setSavedValue("data", data);
-        auto res = file::writeStringSafe(outputPath(), data.dump());
+        auto json = data.dump();
+        auto res = file::writeStringSafe(outputPath("zakoncik-progress.json"), json);
         if (!res) log::warn("Could not write progress file");
+        // the site loads this one by itself when it sits in the same folder
+        auto live = file::writeStringSafe(outputPath("zakoncik-live.js"), "window.ZAKONCIK_LIVE=" + json + ";");
+        if (!live) log::warn("Could not write live file");
     }
 
     void fetchPlace(int id) {
