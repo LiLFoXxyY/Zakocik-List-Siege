@@ -1,0 +1,11 @@
+1. Załóż darmowe konto na github.com i nowe repozytorium.
+2. Wrzuć do niego wszystkie pliki z tej paczki (Add file > Upload files, przeciągnij też folder src).
+   Jeśli folder .github się nie wrzuci: Add file > Create new file, nazwa
+   .github/workflows/build.yml, i wklej zawartość pliku build.yml.
+3. Zakładka Actions: poczekaj na zielony znaczek, pobierz "Build Output" i rozpakuj.
+4. Plik zakoncik.siege.geode wrzuć do folderu Geometry Dash/geode/mods i uruchom grę.
+5. W grze: Geode > Zakoncik Siege > ustawienia > wpisz swój nick (taki jak na liście).
+6. Zagraj demona, potem na stronie: Admin > Connect Geode file i wybierz
+   Dokumenty/zakoncik-progress.json (Windows).
+
+Jak build w Actions będzie czerwony, skopiuj błąd i wyślij go do Claude.

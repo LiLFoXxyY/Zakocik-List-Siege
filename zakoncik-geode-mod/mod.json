@@ -1,0 +1,17 @@
+{
+  "geode": "6.2.0",
+  "gd": { "win": "2.2091", "android": "2.2091" },
+  "id": "zakoncik.siege",
+  "name": "Zakoncik Siege",
+  "version": "v1.0.0",
+  "developer": "Zakoncik",
+  "description": "Saves your demon progress for Zakoncik List.",
+  "settings": {
+    "player": {
+      "type": "string",
+      "name": "Player name",
+      "description": "Your name exactly as on the list.",
+      "default": ""
+    }
+  }
+}
