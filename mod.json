@@ -1,9 +1,12 @@
 {
   "geode": "6.2.0",
-  "gd": { "win": "2.2091", "android": "2.2091" },
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091"
+  },
   "id": "zakoncik.siege",
   "name": "Zakoncik Siege",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "developer": "Zakoncik",
   "description": "Saves your demon progress for Zakoncik List.",
   "settings": {
@@ -11,6 +14,18 @@
       "type": "string",
       "name": "Player name",
       "description": "Your name exactly as on the list.",
+      "default": ""
+    },
+    "server": {
+      "type": "string",
+      "name": "Site address",
+      "description": "For example https://zakoncik.name.workers.dev",
+      "default": ""
+    },
+    "key": {
+      "type": "string",
+      "name": "Server key",
+      "description": "The MOD_KEY from the list owner. Letters and digits only.",
       "default": ""
     }
   }
