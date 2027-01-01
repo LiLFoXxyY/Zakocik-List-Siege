@@ -33,10 +33,26 @@ namespace {
         return data;
     }
 
+    // Sends everything to the online list; a lost request is covered by the next one.
+    void upload(matjson::Value const& data) {
+        auto server = Mod::get()->getSettingValue<std::string>("server");
+        auto key = Mod::get()->getSettingValue<std::string>("key");
+        if (server.empty() || key.empty()) return;
+        while (!server.empty() && server.back() == '/') server.pop_back();
+        static async::TaskHolder<web::WebResponse> holder;
+        holder.spawn(
+            web::WebRequest().header("x-key", key).bodyJSON(data).post(server + "/api/progress"),
+            [](web::WebResponse res) {
+                if (!res.ok()) log::warn("Upload failed with status {}", res.code());
+            }
+        );
+    }
+
     void store(matjson::Value data) {
         data["zakoncik"] = 1;
         data["player"] = Mod::get()->getSettingValue<std::string>("player");
         Mod::get()->setSavedValue("data", data);
+        upload(data);
         auto json = data.dump();
         auto res = file::writeStringSafe(outputPath("zakoncik-progress.json"), json);
         if (!res) log::warn("Could not write progress file");
